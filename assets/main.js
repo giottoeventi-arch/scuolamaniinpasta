@@ -88,6 +88,21 @@
   });
 
 
+  // Sezioni a tempo: restano nascoste finche' il JS non le mostra, e compaiono
+  // solo dentro il periodo scritto nel loro data-visibile-da / data-visibile-fino.
+  // Fuori da quel periodo vengono tolte dalla pagina. Per cambiare la scadenza di
+  // una sezione basta modificare la data nell'HTML, qui non c'e' niente da toccare.
+  document.querySelectorAll('[data-visibile-fino],[data-visibile-da]').forEach(function(el){
+    var adesso = new Date();
+    var da = el.getAttribute('data-visibile-da');
+    var fino = el.getAttribute('data-visibile-fino');
+    var attiva = true;
+    if (da)   { var d1 = new Date(da);   if (!isNaN(d1) && adesso <  d1) attiva = false; }
+    if (fino) { var d2 = new Date(fino); if (!isNaN(d2) && adesso >= d2) attiva = false; }
+    if (attiva) { el.style.display = ''; el.removeAttribute('hidden'); }
+    else if (el.parentNode) { el.parentNode.removeChild(el); }
+  });
+
   // Popup locandina: compare all'ingresso per 4 secondi (una volta per sessione).
   // Per cambiare locandina basta aggiungere una voce qui sotto con le sue date:
   // compare la prima voce il cui periodo comprende il giorno di oggi.
