@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Buono regalo: regala un corso di pizza o panettone a Firenze · Scuola Mani in Pasta</title>
+<meta name="description" content="Regala un corso della Scuola Mani in Pasta di Marco Manzi a Firenze: scegli il corso, paghi online e scarichi subito il buono da stampare. Validità due anni.">
+<link rel="canonical" href="https://www.scuolamaniinpasta.com/buono-regalo">
+<meta name="theme-color" content="#FBF8F3">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="Scuola Mani in Pasta">
+<meta property="og:title" content="Buono regalo: regala un corso di pizza o panettone a Firenze · Scuola Mani in Pasta">
+<meta property="og:description" content="Regala un corso della Scuola Mani in Pasta di Marco Manzi a Firenze: scegli il corso, paghi online e scarichi subito il buono da stampare. Validità due anni.">
+<meta property="og:url" content="https://www.scuolamaniinpasta.com/buono-regalo">
+<meta property="og:image" content="https://www.scuolamaniinpasta.com/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/favicon-192.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css?v=20261202">
+<style>
+/* --- Pagina buono regalo --- */
+.vch-scelte{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.vch-scelta{display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-align:left;
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px 28px;
+  cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .2s;font:inherit;color:inherit}
+.vch-scelta:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:var(--shadow)}
+.vch-scelta[aria-checked="true"]{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset}
+.vch-eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-2);font-weight:700}
+.vch-nome{font-family:var(--serif);font-size:27px;font-weight:600;line-height:1.15}
+.vch-desc{color:var(--ink-2);font-size:15.5px}
+.vch-prezzo{margin-top:auto;padding-top:10px;font-weight:600;color:var(--ink)}
+.vch-scelta[aria-checked="true"] .vch-prezzo::after{content:" · selezionato";color:var(--gold-2);font-weight:600}
+@media (max-width:860px){.vch-scelte{grid-template-columns:1fr}}
+
+.vch-ok{text-align:center;padding:10px 0}
+.vch-ok .ok{width:56px;height:56px;margin:0 auto 16px;border-radius:50%;background:var(--gold);color:#fff;display:flex;align-items:center;justify-content:center}
+.vch-ok .ok svg{width:28px;height:28px}
+.vch-ok h3{margin-bottom:8px}
+.vch-link{background:none;border:0;padding:0;font:inherit;color:var(--gold-2);text-decoration:underline;cursor:pointer}
+
+.vch-anteprima{margin:34px auto 30px;max-width:720px;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);background:#D4AF37}
+.vch-anteprima canvas{display:block;width:100%;height:auto}
+.vch-attesa{opacity:.55;pointer-events:none}
+
+@media print{
+  header,.mobile-menu,footer,.wa-float,.page-hero,.facts,#scegli,#dati,#come,.btn-row{display:none!important}
+  #buono:not([hidden]){display:block!important;padding:0;margin:0}
+  #buono .eyebrow,#buono h2,#buono .lead,#buono .muted{display:none}
+  .vch-anteprima{box-shadow:none;max-width:100%;margin:0;border-radius:0}
+  body{background:#fff}
+  @page{size:landscape;margin:8mm}
+}
+</style>
+<script src="https://dati-marcomanzi.netlify.app/conta.js" defer></script>
+</head>
+<body>
+<a class="sr-only" href="#main">Vai al contenuto</a>
+<header class="site-header">
+ <div class="container header-inner">
+  <a class="brand" href="index.html" aria-label="Scuola Mani in Pasta, home"><img src="img/logo-400.webp" width="366" height="400" alt="Logo Scuola Mani in Pasta"><span class="brand-name">Mani in Pasta<small>Scuola di pizza · Firenze</small></span></a>
+  <nav class="nav" aria-label="Menu principale">
+   <a href="index.html">Home</a>
+   <div class="nav-dd"><button type="button" aria-expanded="false">Corsi <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m1 3 4 4 4-4"/></svg></button><div class="dd"><a href="corso-pizza-napoletana-e-in-teglia.html">Pizza napoletana e in teglia<span>Corso base in due giorni</span></a><a href="corso-degustazione-pizza.html">Corso &amp; Degustazione<span>Team building e gruppi privati</span></a><a href="corso-panettone.html">Panettone artigianale<span>Lievito madre e grandi lievitati</span></a><a href="buono-regalo.html" aria-current="page">Buono regalo<span>Regala un corso, validità 2 anni</span></a></div></div>
+   <a href="diventa-pizzaiolo.html">Diventa pizzaiolo</a>
+   <a href="consulenze-aziende.html">Aziende e consulenze</a>
+   <a href="index.html#recensioni">Recensioni</a>
+   <a href="index.html#contatti">Contatti</a>
+   <a class="btn btn-dark header-cta" href="https://wa.me/message/5WP3QA3OBPK4P1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.03-.53-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.48.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.04 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.57.94.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.24-9.43 9.44-9.43a9.38 9.38 0 0 1 9.43 9.44c0 5.2-4.24 9.43-9.44 9.43m8.03-17.46A11.27 11.27 0 0 0 12.04.72C5.78.72.68 5.82.68 12.08c0 2 .52 3.96 1.52 5.68L.58 23.65l6.03-1.58a11.33 11.33 0 0 0 5.43 1.38h.01c6.26 0 11.36-5.1 11.36-11.36 0-3.04-1.18-5.89-3.33-8.04"/></svg> Scrivici</a>
+  </nav>
+  <button class="burger" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
+ </div>
+</header>
+<div class="mobile-menu" id="mobile-menu">
+ <a href="index.html">Home</a>
+ <div class="mm-label">I corsi</div>
+ <a href="corso-pizza-napoletana-e-in-teglia.html">Pizza napoletana e in teglia</a><a href="corso-degustazione-pizza.html">Corso &amp; Degustazione</a><a href="corso-panettone.html">Panettone artigianale</a><a href="buono-regalo.html">Buono regalo</a>
+ <div class="mm-label">Per professionisti</div>
+ <a href="diventa-pizzaiolo.html">Diventa pizzaiolo</a>
+ <a href="consulenze-aziende.html">Aziende e consulenze</a>
+ <div class="mm-label">La scuola</div>
+ <a href="index.html#recensioni">Recensioni</a>
+ <a href="index.html#contatti">Contatti</a>
+ <a class="btn btn-wa" href="https://wa.me/message/5WP3QA3OBPK4P1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.03-.53-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.48.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.04 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.57.94.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.24-9.43 9.44-9.43a9.38 9.38 0 0 1 9.43 9.44c0 5.2-4.24 9.43-9.44 9.43m8.03-17.46A11.27 11.27 0 0 0 12.04.72C5.78.72.68 5.82.68 12.08c0 2 .52 3.96 1.52 5.68L.58 23.65l6.03-1.58a11.33 11.33 0 0 0 5.43 1.38h.01c6.26 0 11.36-5.1 11.36-11.36 0-3.04-1.18-5.89-3.33-8.04"/></svg> Scrivici su WhatsApp</a>
+</div>
+<main id="main">
+
+<section class="page-hero">
+ <img src="img/panettone-glassa-sm.webp" srcset="img/panettone-glassa-sm.webp 800w, img/panettone-glassa-lg.webp 1800w" sizes="100vw" width="800" height="533" alt="Panettone artigianale glassato" loading="eager" fetchpriority="high" decoding="async">
+ <div class="container">
+  <div class="crumbs"><a href="index.html">Home</a> / Buono regalo</div>
+  <span class="eyebrow">Buono regalo</span>
+  <h1>Regala un corso <em>con Marco Manzi</em></h1>
+  <p class="lead">Scegli il corso, paghi in un minuto e scarichi subito il buono da stampare o da mandare. Chi lo riceve ha due anni di tempo per usarlo.</p>
+  <div class="btn-row"><a class="btn btn-gold" href="#scegli">Scegli il corso</a><a class="btn btn-line" href="#come">Come funziona</a></div>
+ </div>
+</section>
+
+<div class="container"><div class="facts">
+ <div class="fact"><small>Validità</small><b>2 anni</b><span>Dalla data di acquisto</span></div>
+ <div class="fact"><small>Consegna</small><b>Subito</b><span>Lo scarichi e lo stampi</span></div>
+ <div class="fact"><small>Pagamento</small><b>Carta</b><span>Apple Pay e Google Pay</span></div>
+ <div class="fact"><small>Dove</small><b>Pizzeria Giotto</b><span>Via F. Veracini, Firenze</span></div>
+</div></div>
+
+<section class="section" id="scegli">
+ <div class="container">
+  <div class="section-head"><h2>Scegli <em>il corso da regalare</em></h2></div>
+  <div class="vch-scelte" role="radiogroup" aria-label="Tipo di buono regalo">
+   <button type="button" class="vch-scelta" data-tipo="pizza" role="radio" aria-checked="false">
+    <span class="vch-eyebrow">Buono regalo</span>
+    <span class="vch-nome">Pizza napoletana e in teglia</span>
+    <span class="vch-desc">Due giornate su farine, lievitazione, biga, impasto a mano e con impastatrice, stesura e cottura.</span>
+    <span class="vch-prezzo" data-prezzo></span>
+   </button>
+   <button type="button" class="vch-scelta" data-tipo="panettone" role="radio" aria-checked="false">
+    <span class="vch-eyebrow">Buono regalo</span>
+    <span class="vch-nome">Panettone artigianale</span>
+    <span class="vch-desc">Lievito madre, primo e secondo impasto, pirlatura e cottura. Il panettone lo porta a casa.</span>
+    <span class="vch-prezzo" data-prezzo></span>
+   </button>
+   <button type="button" class="vch-scelta" data-tipo="pasticceria" role="radio" aria-checked="false">
+    <span class="vch-eyebrow">Buono regalo</span>
+    <span class="vch-nome">Pasticceria</span>
+    <span class="vch-desc">Le basi della pasticceria con Marco Manzi. Il corso è in preparazione: il buono vale due anni, ti avvisiamo appena partono le date.</span>
+    <span class="vch-prezzo" data-prezzo></span>
+   </button>
+  </div>
+ </div>
+</section>
+
+<section class="section bg-cream" id="dati">
+ <div class="container form-wrap">
+  <div class="reveal sticky">
+   <span class="eyebrow">I tuoi dati</span>
+   <h2>Pochi dati e <em>il buono è tuo</em></h2>
+   <p class="lead">Ci servono per intestare il buono e per richiamarti quando escono le date del corso.</p>
+   <ul class="side-list">
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Il buono riporta il nome di chi lo riceve</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Due anni di tempo per usarlo</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Ti avvisiamo noi quando escono le date</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Pagamento sicuro gestito da SumUp</li>
+   </ul>
+  </div>
+
+  <div class="reveal"><div class="form-card">
+   <h3>Intesta il buono</h3>
+   <p class="muted mb-0">Scrivi il nome di chi riceverà il regalo: comparirà sul buono.</p>
+
+   <form id="vch-form" novalidate>
+    <div class="form-grid">
+     <div class="field"><label for="vch-nome">Nome <i>*</i></label><input id="vch-nome" name="nome" type="text" autocomplete="given-name" required><span class="err">Campo obbligatorio</span></div>
+     <div class="field"><label for="vch-cognome">Cognome <i>*</i></label><input id="vch-cognome" name="cognome" type="text" autocomplete="family-name" required><span class="err">Campo obbligatorio</span></div>
+     <div class="field"><label for="vch-telefono">Telefono / WhatsApp <i>*</i></label><input id="vch-telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" required><span class="err">Inserisci un numero valido</span></div>
+     <div class="field"><label for="vch-email">Email <i>*</i></label><input id="vch-email" name="email" type="email" autocomplete="email" required><span class="err">Inserisci un indirizzo valido</span></div>
+     <div class="field full"><label for="vch-note">Note (facoltative)</label><textarea id="vch-note" name="note" placeholder="Es. è un regalo per mia sorella, chiamatemi di pomeriggio"></textarea><span class="err">Campo obbligatorio</span></div>
+     <label class="consent"><input type="checkbox" name="privacy" value="si" required> <span>Ho letto la <a href="privacy.html" target="_blank">privacy policy</a> e acconsento a essere ricontattato per questa richiesta.</span></label>
+     <div class="form-submit"><button class="btn btn-gold" type="submit" id="vch-paga">Vai al pagamento</button></div>
+     <p class="form-note" id="vch-nota">Il pagamento si apre in una nuova scheda. Finito il pagamento torna qui: il buono ti aspetta già pronto.</p>
+    </div>
+   </form>
+
+   <div id="vch-dopo" hidden>
+    <div class="vch-ok">
+     <div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
+     <h3>Hai completato il pagamento?</h3>
+     <p class="muted">Se la scheda del pagamento non si è aperta, <a href="#" id="vch-riapri">riaprila da qui</a>. Quando hai finito, premi il pulsante e scarichi il buono.</p>
+     <button class="btn btn-gold" type="button" id="vch-genera">Ho pagato, crea il buono</button>
+     <p class="form-note"><button type="button" class="vch-link" id="vch-indietro">Torna ai dati</button></p>
+    </div>
+   </div>
+  </div></div>
+ </div>
+</section>
+
+<section class="section" id="buono" hidden>
+ <div class="container narrow center">
+  <span class="eyebrow">Il tuo buono</span>
+  <h2>Ecco il buono, <em>pronto da regalare</em></h2>
+  <p class="lead">Scaricalo e stampalo, oppure mandalo com'è su WhatsApp. Il codice in basso serve a noi per riconoscerlo.</p>
+  <div class="vch-anteprima"><canvas id="vch-canvas" width="2048" height="1452" aria-label="Anteprima del buono regalo"></canvas></div>
+  <div class="btn-row" style="justify-content:center">
+   <a class="btn btn-gold" id="vch-scarica" download="buono-regalo.png" href="#">Scarica il buono</a>
+   <button class="btn btn-line" type="button" id="vch-stampa">Stampa</button>
+  </div>
+  <p class="muted" style="margin-top:22px">Conserva il file: te lo abbiamo mandato anche per email all'indirizzo che hai scritto.</p>
+ </div>
+</section>
+
+<section class="section bg-cream" id="come">
+ <div class="container narrow">
+  <span class="eyebrow">Come funziona</span>
+  <h2>Dal regalo <em>al forno</em></h2>
+  <div class="faq">
+   <details open><summary>Quanto vale e quanto dura?</summary><p>Il buono vale il corso che hai scelto e si usa entro due anni dalla data di acquisto, che è stampata sul buono stesso. Non è nominativo in senso stretto: se chi lo riceve non può venire, può usarlo un'altra persona, basta dircelo.</p></details>
+   <details><summary>Quando si fa il corso?</summary><p>Le date escono qualche settimana prima. Ti scriviamo noi al numero che ci lasci, così chi ha il buono sceglie l'edizione che preferisce senza dover controllare il sito.</p></details>
+   <details><summary>Come consegno il regalo?</summary><p>Scarichi il buono e lo stampi, oppure lo mandi così com'è su WhatsApp o per email. È un'immagine, si apre ovunque.</p></details>
+   <details><summary>Posso regalare un corso diverso da questi?</summary><p>Sì. Scrivici su WhatsApp e lo prepariamo noi: capita per i corsi su misura e per i gruppi.</p></details>
+   <details><summary>Ho pagato ma ho chiuso la pagina senza scaricare il buono</summary><p>Non è un problema: scrivici su WhatsApp con il tuo nome e te lo rimandiamo noi. Il pagamento resta registrato comunque.</p></details>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+ <div class="container">
+  <div class="foot-grid">
+   <div class="foot-brand">
+    <img src="img/logo-400.webp" width="366" height="400" alt="Logo Scuola Mani in Pasta" loading="lazy">
+    <p>La scuola di pizza e arte bianca di Marco Manzi, nel laboratorio della pizzeria Giotto a Firenze.</p>
+    <div class="socials">
+     <a href="https://www.instagram.com/marcomanzigiotto/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a>
+     <a href="https://www.facebook.com/ScuolaManiinPasta" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.86.25-1.46 1.5-1.46h1.55V4.47A21 21 0 0 0 14.3 4.3c-2.2 0-3.7 1.34-3.7 3.8v2.4H8.1v3h2.5V21h2.9z"/></svg></a>
+     <a href="https://wa.me/message/5WP3QA3OBPK4P1" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.03-.53-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.48.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.04 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.57.94.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.24-9.43 9.44-9.43a9.38 9.38 0 0 1 9.43 9.44c0 5.2-4.24 9.43-9.44 9.43m8.03-17.46A11.27 11.27 0 0 0 12.04.72C5.78.72.68 5.82.68 12.08c0 2 .52 3.96 1.52 5.68L.58 23.65l6.03-1.58a11.33 11.33 0 0 0 5.43 1.38h.01c6.26 0 11.36-5.1 11.36-11.36 0-3.04-1.18-5.89-3.33-8.04"/></svg></a>
+    </div>
+   </div>
+   <div>
+    <h4>Corsi</h4>
+    <ul>
+     <li><a href="corso-pizza-napoletana-e-in-teglia.html">Pizza napoletana e in teglia</a></li>
+     <li><a href="corso-degustazione-pizza.html">Corso &amp; Degustazione</a></li>
+     <li><a href="corso-panettone.html">Panettone artigianale</a></li>
+            <li><a href="buono-regalo.html">Buono regalo</a></li>
+     <li><a href="diventa-pizzaiolo.html">Diventa pizzaiolo</a></li>
+    </ul>
+   </div>
+   <div>
+    <h4>Scuola</h4>
+    <ul>
+     <li><a href="consulenze-aziende.html">Aziende e consulenze</a></li>
+     <li><a href="index.html#marco">Marco Manzi</a></li>
+     <li><a href="index.html#recensioni">Recensioni</a></li>
+     <li><a href="https://forms.gle/ZwpSqs5XPcLktTFg9" target="_blank" rel="noopener">Lavora con noi</a></li>
+     <li><a href="https://www.pizzeriagiotto.it" target="_blank" rel="noopener">Pizzeria Giotto</a></li>
+    </ul>
+   </div>
+   <div>
+    <h4>Contatti</h4>
+    <ul>
+     <li>Via Francesco Veracini, 50144 Firenze</li>
+     <li><a href="tel:+39055332332">+39 055 332332</a></li>
+     <li><a href="mailto:giottoeventi@gmail.com">giottoeventi@gmail.com</a></li>
+     <li><a href="https://wa.me/message/5WP3QA3OBPK4P1" target="_blank" rel="noopener">WhatsApp</a></li>
+    </ul>
+   </div>
+  </div>
+  <div class="foot-bottom">
+   <span>© <span id="year">2026</span> Scuola Mani in Pasta di Marco Manzi · Via M.R. Cecconi 17, 50127 Firenze · P.IVA 07179821215</span>
+   <span><a href="privacy.html">Privacy policy</a></span>
+  </div>
+ </div>
+</footer>
+<a class="wa-float" href="https://wa.me/message/5WP3QA3OBPK4P1" target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.03-.53-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.48.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.04 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.57.94.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.24-9.43 9.44-9.43a9.38 9.38 0 0 1 9.43 9.44c0 5.2-4.24 9.43-9.44 9.43m8.03-17.46A11.27 11.27 0 0 0 12.04.72C5.78.72.68 5.82.68 12.08c0 2 .52 3.96 1.52 5.68L.58 23.65l6.03-1.58a11.33 11.33 0 0 0 5.43 1.38h.01c6.26 0 11.36-5.1 11.36-11.36 0-3.04-1.18-5.89-3.33-8.04"/></svg></a>
+<script src="assets/main.js?v=20261202" defer></script>
+<script>
+(function(){
+  'use strict';
+
+  /* =====================================================================
+     DA AGGIORNARE QUANDO ARRIVANO I LINK DEFINITIVI
+     Per ogni corso: il prezzo mostrato sul sito e il link di pagamento SumUp.
+     Adesso tutti e tre puntano al link di prova da 1 euro.
+     ===================================================================== */
+  var VOUCHER = {
+    pizza:       { nome:'Corso pizza napoletana e in teglia',
+                   riga:['Corso','Pizza napoletana','e in teglia'], prezzo:'Link di prova',
+                   link:'https://pay.sumup.com/r/s/Q8YD3WQY' },
+    panettone:   { nome:'Corso panettone artigianale',
+                   riga:['Corso','Panettone','artigianale'],        prezzo:'Link di prova',
+                   link:'https://pay.sumup.com/r/s/Q8YD3WQY' },
+    pasticceria: { nome:'Corso di pasticceria',
+                   riga:['Corso','Pasticceria'],                    prezzo:'Link di prova',
+                   link:'https://pay.sumup.com/r/s/Q8YD3WQY' }
+  };
+  var EMAIL_AVVISO = 'giottoeventi@gmail.com';   // dove arrivano i dati di chi compra
+  var WA_NUMERO    = '3908118215743';            // ripiego se l'email non parte
+  var ANNI_VALIDITA = 2;
+
+  /* ---------- codice a barre Code 128 B ---------- */
+  var C128 = ["11011001100","11001101100","11001100110","10010011000","10010001100","10001001100","10011001000","10011000100","10001100100","11001001000","11001000100","11000100100","10110011100","10011011100","10011001110","10111001100","10011101100","10011100110","11001110010","11001011100","11001001110","11011100100","11001110100","11101101110","11101001100","11100101100","11100100110","11101100100","11100110100","11100110010","11011011000","11011000110","11000110110","10100011000","10001011000","10001000110","10110001000","10001101000","10001100010","11010001000","11000101000","11000100010","10110111000","10110001110","10001101110","10111011000","10111000110","10001110110","11101110110","11010001110","11000101110","11011101000","11011100010","11011101110","11101011000","11101000110","11100010110","11101101000","11101100010","11100011010","11101111010","11001000010","11110001010","10100110000","10100001100","10010110000","10010000110","10000101100","10000100110","10110010000","10110000100","10011010000","10011000010","10000110100","10000110010","11000010010","11001010000","11110111010","11000010100","10001111010","10100111100","10010111100","10010011110","10111100100","10011110100","10011110010","11110100100","11110010100","11110010010","11011011110","11011110110","11110110110","10101111000","10100011110","10001011110","10111101000","10111100010","11110101000","11110100010","10111011110","10111101110","11101011110","11110101110","11010000100","11010010000","11010011100","11000111010"];
+  function barre(testo){
+    var v = [104], i;
+    for (i = 0; i < testo.length; i++) v.push(testo.charCodeAt(i) - 32);
+    var somma = v[0];
+    for (i = 1; i < v.length; i++) somma += i * v[i];
+    v.push(somma % 103);
+    var out = '';
+    for (i = 0; i < v.length; i++) out += C128[v[i]];
+    return out + '1100011101011';
+  }
+
+  /* ---------- utilità ---------- */
+  var MESI = ['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+  function dataLunga(d){ return d.getDate() + ' ' + MESI[d.getMonth()] + ' ' + d.getFullYear(); }
+  function due(n){ return (n < 10 ? '0' : '') + n; }
+  function generaCodice(d){
+    var alfabeto = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', coda = '';
+    for (var i = 0; i < 2; i++) coda += alfabeto.charAt(Math.floor(Math.random() * alfabeto.length));
+    return 'MP' + due(d.getFullYear() % 100) + due(d.getMonth() + 1) + due(d.getDate()) + coda;
+  }
+  function carica(src){
+    return new Promise(function(ok, no){
+      var im = new Image(); im.onload = function(){ ok(im); }; im.onerror = no; im.src = src;
+    });
+  }
+
+  /* ---------- disegno del buono ---------- */
+  var ORO = '#D4AF37', CARTA = '#ECE6D7', VERDE = '#ECF7E7', SCURO = '#2B2520';
+  var grafica = null;
+
+  function testoCentrato(c, testo, cx, y, font, colore){
+    c.font = font; c.fillStyle = colore; c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+    c.fillText(testo, cx, y);
+  }
+  function serif(dim, peso, corsivo){
+    return (corsivo ? 'italic ' : '') + peso + ' ' + Math.round(dim) + 'px "Cormorant Garamond", Georgia, serif';
+  }
+  // restituisce la dimensione in px che fa stare il testo dentro "max"
+  function misura(c, testo, max, peso, corsivo, partenza){
+    var dim = partenza;
+    while (dim > 20){
+      c.font = serif(dim, peso, corsivo);
+      if (c.measureText(testo).width <= max) break;
+      dim -= 2;
+    }
+    return dim;
+  }
+
+  function disegna(canvas, dati){
+    var c = canvas.getContext('2d'), W = canvas.width, H = canvas.height;
+    c.clearRect(0, 0, W, H);
+    c.fillStyle = ORO; c.fillRect(0, 0, W, H);
+
+    // fiocchi agli angoli
+    if (grafica && grafica.fiocco){
+      var f = grafica.fiocco, lar = W * 0.52, alt = lar * f.height / f.width;
+      c.save(); c.translate(W * 0.105, H * 0.105); c.rotate(-Math.PI / 5.4);
+      c.drawImage(f, -lar * 0.5, -alt * 0.5, lar, alt); c.restore();
+      c.save(); c.translate(W * 0.862, H * 0.862); c.rotate(Math.PI - Math.PI / 5.4);
+      c.drawImage(f, -lar * 0.5, -alt * 0.5, lar * 0.82, alt * 0.82); c.restore();
+    }
+
+    // biglietto a sinistra
+    var bx = W * 0.093, by = H * 0.072, bw = W * 0.265, bh = H * 0.856, r = 16;
+    c.fillStyle = CARTA;
+    c.beginPath();
+    c.moveTo(bx + r, by); c.lineTo(bx + bw - r, by); c.quadraticCurveTo(bx + bw, by, bx + bw, by + r);
+    c.lineTo(bx + bw, by + bh - r); c.quadraticCurveTo(bx + bw, by + bh, bx + bw - r, by + bh);
+    c.lineTo(bx + r, by + bh); c.quadraticCurveTo(bx, by + bh, bx, by + bh - r);
+    c.lineTo(bx, by + r); c.quadraticCurveTo(bx, by, bx + r, by); c.closePath(); c.fill();
+
+    // smerlature sopra e sotto
+    var n = 9, passo = bw / n, raggio = passo * 0.46;
+    c.fillStyle = ORO;
+    for (var i = 0; i < n; i++){
+      var cx = bx + passo * (i + 0.5);
+      c.beginPath(); c.arc(cx, by, raggio, 0, Math.PI * 2); c.fill();
+      c.beginPath(); c.arc(cx, by + bh, raggio, 0, Math.PI * 2); c.fill();
+    }
+
+    // nome del corso sul biglietto, su una o piu righe
+    var cxB = bx + bw / 2, righe = dati.riga, piuLunga = righe[0];
+    for (var q = 1; q < righe.length; q++) if (righe[q].length > piuLunga.length) piuLunga = righe[q];
+    var dimCorso = misura(c, piuLunga, bw * 0.80, 600, false, Math.round(bh * 0.070));
+    var passoRiga = dimCorso * 1.12;
+    var partenza = by + bh * 0.30 - (righe.length - 1) * passoRiga / 2;
+    for (var q2 = 0; q2 < righe.length; q2++){
+      var primaRiga = (q2 === 0 && righe.length > 1);
+      testoCentrato(c, righe[q2], cxB, partenza + q2 * passoRiga,
+                    serif(primaRiga ? dimCorso * 0.82 : dimCorso, 600, false), SCURO);
+    }
+
+    // riquadro validità
+    var vx = bx + bw * 0.1, vw = bw * 0.8, vy = by + bh * 0.44, vh = bh * 0.075;
+    c.fillStyle = VERDE; c.fillRect(vx, vy, vw, vh);
+    testoCentrato(c, 'Validità ' + ANNI_VALIDITA + ' anni', cxB, vy + vh * 0.66,
+                  '500 ' + Math.round(bh * 0.034) + 'px Manrope, system-ui, sans-serif', '#7A7257');
+
+    // codice a barre
+    var bits = barre(dati.codice), larBar = bw * 0.78, modulo = larBar / bits.length;
+    var bxx = cxB - larBar / 2, byy = by + bh * 0.63, hbar = bh * 0.17;
+    c.fillStyle = '#1A1A1A';
+    for (var k = 0; k < bits.length; k++) if (bits.charAt(k) === '1') c.fillRect(bxx + k * modulo, byy, modulo + 0.4, hbar);
+    testoCentrato(c, dati.codice, cxB, byy + hbar + bh * 0.055,
+                  '500 ' + Math.round(bh * 0.033) + 'px Manrope, system-ui, sans-serif', '#1A1A1A');
+
+    // lato destro
+    var cxD = W * 0.672, dimTitolo = Math.round(H * 0.145);
+    testoCentrato(c, 'Gift', cxD, H * 0.225, serif(dimTitolo, 600, false), SCURO);
+    testoCentrato(c, 'Voucher', cxD, H * 0.365, serif(dimTitolo, 600, false), SCURO);
+
+    var nome = dati.nome.trim();
+    var dimNome = misura(c, nome, W * 0.44, 500, true, Math.round(H * 0.075));
+    testoCentrato(c, nome, cxD, H * 0.505, serif(dimNome, 500, true), '#6B4E12');
+    testoCentrato(c, 'acquistato il ' + dati.acquisto, cxD, H * 0.585, serif(H * 0.05, 500, true), '#6B4E12');
+    testoCentrato(c, 'valido fino al ' + dati.scadenza, cxD, H * 0.651, serif(H * 0.05, 500, true), '#6B4E12');
+
+    // loghi
+    if (grafica && grafica.giotto){
+      var g = grafica.giotto, gw = W * 0.165, gh = gw * g.height / g.width;
+      c.drawImage(g, cxD - gw - W * 0.025, H * 0.70, gw, gh);
+    }
+    if (grafica && grafica.badge){
+      var b = grafica.badge, bw2 = W * 0.097, bh2 = bw2 * b.height / b.width;
+      c.drawImage(b, cxD + W * 0.025, H * 0.685, bw2, bh2);
+    }
+    testoCentrato(c, 'scuolamaniinpasta.com  \u00b7  Via Francesco Veracini, Firenze', W * 0.52, H * 0.935,
+                  '500 ' + Math.round(H * 0.027) + 'px Manrope, system-ui, sans-serif', '#7A5F17');
+  }
+
+  /* ---------- pagina ---------- */
+  document.addEventListener('DOMContentLoaded', function(){
+    var form = document.getElementById('vch-form');
+    if (!form) return;
+    var canvas   = document.getElementById('vch-canvas');
+    var sezBuono = document.getElementById('buono');
+    var dopo     = document.getElementById('vch-dopo');
+    var scelte   = [].slice.call(document.querySelectorAll('.vch-scelta'));
+    var tipo = null, inCorso = null;
+
+    scelte.forEach(function(b){
+      var v = VOUCHER[b.getAttribute('data-tipo')];
+      var p = b.querySelector('[data-prezzo]'); if (p && v) p.textContent = v.prezzo;
+      b.addEventListener('click', function(){
+        tipo = b.getAttribute('data-tipo');
+        scelte.forEach(function(x){ x.setAttribute('aria-checked', String(x === b)); });
+        document.getElementById('dati').scrollIntoView({ behavior:'smooth', block:'start' });
+      });
+    });
+
+    function segnala(campo, ok){
+      var w = campo.closest('.field') || campo.closest('.consent');
+      if (w) w.classList.toggle('invalid', !ok);
+      return ok;
+    }
+    function valida(){
+      var ok = true, primo = null;
+      form.querySelectorAll('[required]').forEach(function(inp){
+        var buono;
+        if (inp.type === 'checkbox') buono = inp.checked;
+        else if (inp.type === 'email') buono = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inp.value.trim());
+        else if (inp.type === 'tel') buono = inp.value.replace(/[^0-9]/g, '').length >= 8;
+        else buono = inp.value.trim() !== '';
+        if (!segnala(inp, buono)){ ok = false; if (!primo) primo = inp; }
+      });
+      if (!tipo){
+        ok = false;
+        document.getElementById('scegli').scrollIntoView({ behavior:'smooth', block:'center' });
+        document.getElementById('vch-nota').textContent = 'Scegli prima quale corso vuoi regalare.';
+      }
+      if (primo){ primo.focus({ preventScroll:true }); primo.scrollIntoView({ behavior:'smooth', block:'center' }); }
+      return ok;
+    }
+
+    function raccogli(){
+      var oggi = new Date(), fine = new Date(oggi.getTime());
+      fine.setFullYear(fine.getFullYear() + ANNI_VALIDITA);
+      var v = VOUCHER[tipo];
+      return {
+        tipo: tipo, nomeCorso: v.nome, riga: v.riga,
+        nome: form.nome.value.trim() + ' ' + form.cognome.value.trim(),
+        telefono: form.telefono.value.trim(),
+        email: form.email.value.trim(),
+        note: form.note.value.trim(),
+        acquisto: dataLunga(oggi), scadenza: dataLunga(fine),
+        codice: generaCodice(oggi)
+      };
+    }
+
+    function messaggio(d){
+      return 'BUONO REGALO ' + d.nomeCorso.toUpperCase() + '\n' +
+             'Codice: ' + d.codice + '\n' +
+             'Nome: ' + d.nome + '\n' +
+             'Telefono: ' + d.telefono + '\n' +
+             'Email: ' + d.email + '\n' +
+             'Acquistato il ' + d.acquisto + ', valido fino al ' + d.scadenza +
+             (d.note ? '\nNote: ' + d.note : '') +
+             '\n(verificare il pagamento su SumUp)';
+    }
+
+    function avvisa(d){
+      return fetch('https://formsubmit.co/ajax/' + EMAIL_AVVISO, {
+        method: 'POST',
+        headers: { 'Content-Type':'application/json', 'Accept':'application/json' },
+        body: JSON.stringify({
+          _subject: 'Buono regalo ' + d.nomeCorso + ' — ' + d.nome,
+          _template: 'table',
+          Codice: d.codice, Corso: d.nomeCorso, Nome: d.nome,
+          Telefono: d.telefono, Email: d.email,
+          Acquistato: d.acquisto, 'Valido fino al': d.scadenza,
+          Note: d.note || '—', Pagamento: 'da verificare su SumUp'
+        })
+      }).then(function(r){ if (!r.ok) throw new Error('email'); return true; });
+    }
+
+    function ripiegoWhatsApp(d){
+      var nota = document.getElementById('vch-nota');
+      var url = 'https://wa.me/' + WA_NUMERO + '?text=' + encodeURIComponent(messaggio(d));
+      nota.innerHTML = 'Non siamo riusciti a inviarci i tuoi dati da soli: ' +
+        '<a href="' + url + '" target="_blank" rel="noopener">mandaceli su WhatsApp</a>, ci vuole un secondo.';
+    }
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      if (!valida()) return;
+      inCorso = raccogli();
+      avvisa(inCorso).catch(function(){ ripiegoWhatsApp(inCorso); });
+      window.open(VOUCHER[tipo].link, '_blank', 'noopener');
+      form.hidden = true; dopo.hidden = false;
+      dopo.scrollIntoView({ behavior:'smooth', block:'center' });
+    });
+
+    document.getElementById('vch-riapri').addEventListener('click', function(e){
+      e.preventDefault();
+      if (tipo) window.open(VOUCHER[tipo].link, '_blank', 'noopener');
+    });
+    document.getElementById('vch-indietro').addEventListener('click', function(){
+      dopo.hidden = true; form.hidden = false;
+    });
+
+    document.getElementById('vch-genera').addEventListener('click', function(){
+      if (!inCorso) return;
+      var pronto = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+      pronto.then(function(){
+        return Promise.all([
+          carica('img/voucher-fiocco.webp'),
+          carica('img/voucher-giotto.webp'),
+          carica('img/voucher-badge.webp')
+        ]).then(function(im){ grafica = { fiocco:im[0], giotto:im[1], badge:im[2] }; })
+          .catch(function(){ grafica = null; });
+      }).then(function(){
+        disegna(canvas, inCorso);
+        sezBuono.hidden = false;
+        var a = document.getElementById('vch-scarica');
+        a.href = canvas.toDataURL('image/png');
+        a.download = 'buono-regalo-' + inCorso.tipo + '-' + inCorso.codice + '.png';
+        sezBuono.scrollIntoView({ behavior:'smooth', block:'start' });
+      });
+    });
+
+    document.getElementById('vch-stampa').addEventListener('click', function(){ window.print(); });
+
+    form.querySelectorAll('input,textarea').forEach(function(inp){
+      inp.addEventListener('input', function(){ segnala(inp, true); });
+    });
+  });
+})();
+</script>
+</body>
+</html>
