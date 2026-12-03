@@ -89,7 +89,7 @@
 <main id="main">
 
 <section class="page-hero">
- <img src="img/panettone-glassa-sm.webp" srcset="img/panettone-glassa-sm.webp 800w, img/panettone-glassa-lg.webp 1800w" sizes="100vw" width="800" height="533" alt="Panettone artigianale glassato" loading="eager" fetchpriority="high" decoding="async">
+ <img src="img/pizza-mortadella-sm.webp" srcset="img/pizza-mortadella-sm.webp 800w, img/pizza-mortadella-lg.webp 1800w" sizes="100vw" width="800" height="533" alt="Pizza napoletana appena sfornata su marmo scuro" loading="eager" fetchpriority="high" decoding="async">
  <div class="container">
   <div class="crumbs"><a href="index.html">Home</a> / Buono regalo</div>
   <span class="eyebrow">Buono regalo</span>
@@ -167,8 +167,9 @@
     <div class="vch-ok">
      <div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
      <h3>Hai completato il pagamento?</h3>
-     <p class="muted">Se la scheda del pagamento non si è aperta, <a href="#" id="vch-riapri">riaprila da qui</a>. Quando hai finito, premi il pulsante e scarichi il buono.</p>
+     <p class="muted">Se la scheda del pagamento non si è aperta, <a href="#" id="vch-riapri">riaprila da qui</a>. Quando hai pagato premi il pulsante: prepariamo il buono e avvisiamo la scuola.</p>
      <button class="btn btn-gold" type="button" id="vch-genera">Ho pagato, crea il buono</button>
+     <p class="form-note" id="vch-nota2"></p>
      <p class="form-note"><button type="button" class="vch-link" id="vch-indietro">Torna ai dati</button></p>
     </div>
    </div>
@@ -186,7 +187,7 @@
    <a class="btn btn-gold" id="vch-scarica" download="buono-regalo.png" href="#">Scarica il buono</a>
    <button class="btn btn-line" type="button" id="vch-stampa">Stampa</button>
   </div>
-  <p class="muted" style="margin-top:22px">Conserva il file: te lo abbiamo mandato anche per email all'indirizzo che hai scritto.</p>
+  <p class="muted" style="margin-top:22px">Conserva il file: è l'unica copia del buono. Se lo perdi scrivici su WhatsApp con il tuo nome e te lo rifacciamo noi.</p>
  </div>
 </section>
 
@@ -467,6 +468,7 @@
         email: form.email.value.trim(),
         note: form.note.value.trim(),
         acquisto: dataLunga(oggi), scadenza: dataLunga(fine),
+        ora: due(oggi.getHours()) + ':' + due(oggi.getMinutes()),
         codice: generaCodice(oggi)
       };
     }
@@ -477,7 +479,7 @@
              'Nome: ' + d.nome + '\n' +
              'Telefono: ' + d.telefono + '\n' +
              'Email: ' + d.email + '\n' +
-             'Acquistato il ' + d.acquisto + ', valido fino al ' + d.scadenza +
+             'Acquistato il ' + d.acquisto + ' alle ' + d.ora + ', valido fino al ' + d.scadenza +
              (d.note ? '\nNote: ' + d.note : '') +
              '\n(verificare il pagamento su SumUp)';
     }
@@ -491,14 +493,14 @@
           _template: 'table',
           Codice: d.codice, Corso: d.nomeCorso, Nome: d.nome,
           Telefono: d.telefono, Email: d.email,
-          Acquistato: d.acquisto, 'Valido fino al': d.scadenza,
+          Acquistato: d.acquisto + ' alle ' + d.ora, 'Valido fino al': d.scadenza,
           Note: d.note || '—', Pagamento: 'da verificare su SumUp'
         })
       }).then(function(r){ if (!r.ok) throw new Error('email'); return true; });
     }
 
     function ripiegoWhatsApp(d){
-      var nota = document.getElementById('vch-nota');
+      var nota = document.getElementById('vch-nota2') || document.getElementById('vch-nota');
       var url = 'https://wa.me/' + WA_NUMERO + '?text=' + encodeURIComponent(messaggio(d));
       nota.innerHTML = 'Non siamo riusciti a inviarci i tuoi dati da soli: ' +
         '<a href="' + url + '" target="_blank" rel="noopener">mandaceli su WhatsApp</a>, ci vuole un secondo.';
@@ -508,7 +510,6 @@
       e.preventDefault();
       if (!valida()) return;
       inCorso = raccogli();
-      avvisa(inCorso).catch(function(){ ripiegoWhatsApp(inCorso); });
       window.open(VOUCHER[tipo].link, '_blank', 'noopener');
       form.hidden = true; dopo.hidden = false;
       dopo.scrollIntoView({ behavior:'smooth', block:'center' });
@@ -524,6 +525,11 @@
 
     document.getElementById('vch-genera').addEventListener('click', function(){
       if (!inCorso) return;
+      // i dati partono qui, cioe' solo dopo che la persona ha pagato
+      if (!inCorso.avvisato){
+        inCorso.avvisato = true;
+        avvisa(inCorso).catch(function(){ ripiegoWhatsApp(inCorso); });
+      }
       var pronto = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
       pronto.then(function(){
         return Promise.all([
