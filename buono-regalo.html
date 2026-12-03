@@ -187,7 +187,8 @@
    <a class="btn btn-gold" id="vch-scarica" download="buono-regalo.png" href="#">Scarica il buono</a>
    <button class="btn btn-line" type="button" id="vch-stampa">Stampa</button>
   </div>
-  <p class="muted" style="margin-top:22px">Conserva il file: è l'unica copia del buono. Se lo perdi scrivici su WhatsApp con il tuo nome e te lo rifacciamo noi.</p>
+  <div class="notice" style="max-width:640px;margin:34px auto 0;text-align:left"><span class="dot"></span><div><b>Conserva la ricevuta del pagamento</b><p>SumUp te l'ha mandata per email. Il giorno del corso va portata insieme al buono. Se il buono è un regalo, <a href="https://wa.me/message/5WP3QA3OBPK4P1" target="_blank" rel="noopener">mandacela su WhatsApp</a>: la teniamo noi e chi riceve il regalo dovrà portare solo il buono.</p></div></div>
+  <p class="muted" style="margin-top:22px">Conserva anche il file del buono: è l'unica copia. Se lo perdi scrivici su WhatsApp con il tuo nome e te lo rifacciamo noi.</p>
  </div>
 </section>
 
@@ -198,6 +199,7 @@
   <div class="faq">
    <details open><summary>Quanto vale e quanto dura?</summary><p>Il buono vale il corso che hai scelto e si usa entro due anni dalla data di acquisto, che è stampata sul buono stesso. Non è nominativo in senso stretto: se chi lo riceve non può venire, può usarlo un'altra persona, basta dircelo.</p></details>
    <details><summary>Quando si fa il corso?</summary><p>Le date escono qualche settimana prima. Ti scriviamo noi al numero che ci lasci, così chi ha il buono sceglie l'edizione che preferisce senza dover controllare il sito.</p></details>
+   <details><summary>Devo portare anche la ricevuta del pagamento?</summary><p>Sì. La ricevuta te la manda SumUp per email subito dopo il pagamento: il giorno del corso serve insieme al buono. Se il buono lo stai regalando, mandaci la ricevuta su WhatsApp appena hai pagato: la archiviamo noi e chi riceve il regalo dovrà portare solo il buono.</p></details>
    <details><summary>Come consegno il regalo?</summary><p>Scarichi il buono e lo stampi, oppure lo mandi così com'è su WhatsApp o per email. È un'immagine, si apre ovunque.</p></details>
    <details><summary>Posso regalare un corso diverso da questi?</summary><p>Sì. Scrivici su WhatsApp e lo prepariamo noi: capita per i corsi su misura e per i gruppi.</p></details>
    <details><summary>Ho pagato ma ho chiuso la pagina senza scaricare il buono</summary><p>Non è un problema: scrivici su WhatsApp con il tuo nome e te lo rimandiamo noi. Il pagamento resta registrato comunque.</p></details>
@@ -268,14 +270,14 @@
      ===================================================================== */
   var VOUCHER = {
     pizza:       { nome:'Corso pizza napoletana e in teglia',
-                   riga:['Corso','Pizza napoletana','e in teglia'], prezzo:'Link di prova',
-                   link:'https://pay.sumup.com/r/s/Q8YD3WQY' },
+                   riga:['Corso','Pizza napoletana','e in teglia'], prezzo:'150 \u20ac',
+                   link:'https://pay.sumup.com/p/s/XA6W1YNWE2' },
     panettone:   { nome:'Corso panettone artigianale',
-                   riga:['Corso','Panettone','artigianale'],        prezzo:'Link di prova',
-                   link:'https://pay.sumup.com/r/s/Q8YD3WQY' },
+                   riga:['Corso','Panettone','artigianale'],        prezzo:'200 \u20ac',
+                   link:'https://pay.sumup.com/r/s/QC1A1Z7F' },
     pasticceria: { nome:'Corso di pasticceria',
-                   riga:['Corso','Pasticceria'],                    prezzo:'Link di prova',
-                   link:'https://pay.sumup.com/r/s/Q8YD3WQY' }
+                   riga:['Corso','Pasticceria'],                    prezzo:'150 \u20ac',
+                   link:'https://pay.sumup.com/r/s/QYGTZ041' }
   };
   var EMAIL_AVVISO = 'giottoeventi@gmail.com';   // dove arrivano i dati di chi compra
   var WA_NUMERO    = '3908118215743';            // ripiego se l'email non parte
@@ -409,6 +411,8 @@
       var b = grafica.badge, bw2 = W * 0.097, bh2 = bw2 * b.height / b.width;
       c.drawImage(b, cxD + W * 0.025, H * 0.685, bw2, bh2);
     }
+    testoCentrato(c, 'Da presentare insieme alla ricevuta di pagamento', W * 0.52, H * 0.885,
+                  '500 ' + Math.round(H * 0.027) + 'px Manrope, system-ui, sans-serif', '#7A5F17');
     testoCentrato(c, 'scuolamaniinpasta.com  \u00b7  Via Francesco Veracini, Firenze', W * 0.52, H * 0.935,
                   '500 ' + Math.round(H * 0.027) + 'px Manrope, system-ui, sans-serif', '#7A5F17');
   }
