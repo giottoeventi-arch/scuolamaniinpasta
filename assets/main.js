@@ -134,7 +134,7 @@
     if (!promo) return;
     if (location.pathname.indexOf(promo.pagina.replace('.html','')) !== -1) return;
     // pagine dove il popup non deve uscire: chi sta comprando non va interrotto
-    var SENZA_POPUP = ['buono-regalo'];
+    var SENZA_POPUP = ['buono-regalo', 'corso-pizzaiolo-firenze'];
     for (var z = 0; z < SENZA_POPUP.length; z++)
       if (location.pathname.indexOf(SENZA_POPUP[z]) !== -1) return;
     try { if (sessionStorage.getItem(promo.id)) return; } catch(e){}
