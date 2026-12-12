@@ -279,6 +279,7 @@
                    riga:['Corso','Pasticceria'],                    prezzo:'150 \u20ac',
                    link:'https://pay.sumup.com/r/s/QYGTZ041' }
   };
+  var ARCHIVIO     = 'https://voucher-smip.giottoeventi.workers.dev';  // dove vengono salvati i buoni
   var EMAIL_AVVISO = 'giottoeventi@gmail.com';   // dove arrivano i dati di chi compra
   var WA_NUMERO    = '3908118215743';            // ripiego se l'email non parte
   var ANNI_VALIDITA = 2;
@@ -488,19 +489,69 @@
              '\n(verificare il pagamento su SumUp)';
     }
 
-    function avvisa(d){
+    // Invia i dati a Marco. 'fase' vale 'avvio' (modulo compilato, pagamento non
+    // ancora fatto) oppure 'confermato' (la persona ha premuto "Ho pagato").
+    // ATTENZIONE: FormSubmit risponde HTTP 200 anche quando RIFIUTA l'invio, e in
+    // quel caso mette {"success":"false"} nel corpo. Per questo non basta r.ok:
+    // bisogna leggere il JSON, altrimenti un invio fallito sembra riuscito.
+    // ARCHIVIO (Cloudflare). E' questo che conta: salva la richiesta sul server
+    // di Giotto. Finche' risponde ok, nessun cliente puo' andare perso, anche se
+    // l'email non parte. L'elenco si consulta su /api/lista con la password.
+    function archivia(d, fase){
+      var controllore = (typeof AbortController === 'function') ? new AbortController() : null;
+      var scaduto = setTimeout(function(){ if (controllore) controllore.abort(); }, 15000);
+      return fetch(ARCHIVIO + '/api/voucher', {
+        method: 'POST',
+        signal: controllore ? controllore.signal : undefined,
+        headers: { 'Content-Type':'application/json' },
+        body: JSON.stringify({
+          codice: d.codice, tipo: d.tipo, corso: d.nomeCorso,
+          nome: d.nome, telefono: d.telefono, email: d.email,
+          note: d.note, scadenza: d.scadenza,
+          stato: (fase === 'confermato') ? 'pagato' : 'avvio'
+        })
+      }).then(function(r){
+        return r.json().catch(function(){ return null; });
+      }).then(function(esito){
+        clearTimeout(scaduto);
+        if (!esito || esito.ok !== true) throw new Error(esito && esito.errore ? esito.errore : 'archivio');
+        return true;
+      }, function(err){ clearTimeout(scaduto); throw err; });
+    }
+
+    // EMAIL (FormSubmit). Solo un extra: quando funziona l'avviso arriva subito.
+    // Se fallisce non e' grave, perche' il dato e' gia' nell'archivio.
+    function avvisoEmail(d, fase){
+      var confermato = (fase === 'confermato');
       return fetch('https://formsubmit.co/ajax/' + EMAIL_AVVISO, {
         method: 'POST',
         headers: { 'Content-Type':'application/json', 'Accept':'application/json' },
         body: JSON.stringify({
-          _subject: 'Buono regalo ' + d.nomeCorso + ' — ' + d.nome,
+          _subject: (confermato ? 'PAGATO \u2014 ' : 'In corso \u2014 ') +
+                    'Buono ' + d.nomeCorso + ' \u2014 ' + d.nome,
           _template: 'table',
+          _captcha: 'false',
+          Stato: confermato ? 'Il cliente ha confermato il pagamento'
+                            : 'Modulo compilato, pagamento non ancora confermato',
           Codice: d.codice, Corso: d.nomeCorso, Nome: d.nome,
           Telefono: d.telefono, Email: d.email,
           Acquistato: d.acquisto + ' alle ' + d.ora, 'Valido fino al': d.scadenza,
-          Note: d.note || '—', Pagamento: 'da verificare su SumUp'
+          Note: d.note || '\u2014', Pagamento: 'da verificare su SumUp'
         })
-      }).then(function(r){ if (!r.ok) throw new Error('email'); return true; });
+      }).then(function(r){ return r.json().catch(function(){ return null; }); })
+        .then(function(esito){
+          if (!esito || String(esito.success) !== 'true') throw new Error('email rifiutata');
+          return true;
+        });
+    }
+
+    // Prima l'archivio, poi l'email come extra. Il ripiego su WhatsApp compare
+    // solo se nemmeno l'archivio ha risposto.
+    function avvisa(d, fase){
+      return archivia(d, fase).then(function(){
+        avvisoEmail(d, fase).catch(function(){});
+        return true;
+      });
     }
 
     function ripiegoWhatsApp(d){
@@ -514,6 +565,11 @@
       e.preventDefault();
       if (!valida()) return;
       inCorso = raccogli();
+      // I dati partono qui, appena il modulo e' compilato: e' l'unico momento in
+      // cui siamo sicuri che la persona e' ancora sulla pagina. Se poi non torna
+      // a premere "Ho pagato", Marco ha comunque il contatto e controlla SumUp.
+      avvisa(inCorso, 'avvio').then(function(){ inCorso.avviato = true; })
+                              .catch(function(){ inCorso.avviato = false; });
       window.open(VOUCHER[tipo].link, '_blank', 'noopener');
       form.hidden = true; dopo.hidden = false;
       dopo.scrollIntoView({ behavior:'smooth', block:'center' });
@@ -532,7 +588,11 @@
       // i dati partono qui, cioe' solo dopo che la persona ha pagato
       if (!inCorso.avvisato){
         inCorso.avvisato = true;
-        avvisa(inCorso).catch(function(){ ripiegoWhatsApp(inCorso); });
+        avvisa(inCorso, 'confermato').catch(function(){
+          // Ripiego solo se non e' passato nemmeno il primo invio: in quel caso
+          // nessuno sa di questo acquisto.
+          if (!inCorso.avviato) ripiegoWhatsApp(inCorso);
+        });
       }
       var pronto = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
       pronto.then(function(){
