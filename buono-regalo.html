@@ -188,7 +188,12 @@
    <button class="btn btn-line" type="button" id="vch-stampa">Stampa</button>
   </div>
   <div class="notice" style="max-width:640px;margin:34px auto 0;text-align:left"><span class="dot"></span><div><b>Conserva la ricevuta del pagamento</b><p>SumUp te l'ha mandata per email. Il giorno del corso va portata insieme al buono. Se il buono è un regalo, <a href="https://wa.me/message/5WP3QA3OBPK4P1" target="_blank" rel="noopener">mandacela su WhatsApp</a>: la teniamo noi e chi riceve il regalo dovrà portare solo il buono.</p></div></div>
-  <p class="muted" style="margin-top:22px">Conserva anche il file del buono: è l'unica copia. Se lo perdi scrivici su WhatsApp con il tuo nome e te lo rifacciamo noi.</p>
+  <div id="vch-link" hidden style="max-width:640px;margin:30px auto 0;padding:20px 22px;background:#f5f2ed;border-radius:14px;text-align:left">
+   <b style="display:block;margin-bottom:6px">Il tuo buono resta online</b>
+   <p class="muted" style="margin:0 0 10px">Questo indirizzo è solo tuo: aprilo quando vuoi per rivedere il buono, stamparlo o mandarlo a chi lo riceve. Salvalo nei preferiti.</p>
+   <a id="vch-link-a" href="#" target="_blank" rel="noopener" style="word-break:break-all;font-weight:600">&nbsp;</a>
+  </div>
+  <p class="muted" style="margin-top:22px">Se perdi sia il file sia l'indirizzo, scrivici su WhatsApp con il tuo nome e ti rimandiamo il buono.</p>
  </div>
 </section>
 
@@ -515,6 +520,7 @@
       }).then(function(esito){
         clearTimeout(scaduto);
         if (!esito || esito.ok !== true) throw new Error(esito && esito.errore ? esito.errore : 'archivio');
+        if (esito.link) d.link = esito.link;   // indirizzo fisso del buono, da mostrare al cliente
         return true;
       }, function(err){ clearTimeout(scaduto); throw err; });
     }
@@ -605,6 +611,11 @@
       }).then(function(){
         disegna(canvas, inCorso);
         sezBuono.hidden = false;
+        if (inCorso.link){
+          var box = document.getElementById('vch-link');
+          var ln  = document.getElementById('vch-link-a');
+          if (box && ln){ ln.href = inCorso.link; ln.textContent = inCorso.link; box.hidden = false; }
+        }
         var a = document.getElementById('vch-scarica');
         a.href = canvas.toDataURL('image/png');
         a.download = 'buono-regalo-' + inCorso.tipo + '-' + inCorso.codice + '.png';
