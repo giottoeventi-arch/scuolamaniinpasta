@@ -577,13 +577,11 @@
     document.getElementById('vch-genera').addEventListener('click', function(){
       if (!inCorso) return;
       // i dati partono qui, cioe' solo dopo che la persona ha pagato
-      if (!inCorso.avvisato){
+      // Qui non si manda piu' niente: i dati sono gia' partiti alla compilazione
+      // e il pagamento lo conferma SumUp. Questo pulsante disegna solo il buono.
+      if (!inCorso.avviato && !inCorso.avvisato){
         inCorso.avvisato = true;
-        avvisa(inCorso, 'confermato').catch(function(){
-          // Ripiego solo se non e' passato nemmeno il primo invio: in quel caso
-          // nessuno sa di questo acquisto.
-          if (!inCorso.avviato) ripiegoWhatsApp(inCorso);
-        });
+        ripiegoWhatsApp(inCorso);
       }
       var pronto = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
       pronto.then(function(){
