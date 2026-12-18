@@ -525,39 +525,10 @@
       }, function(err){ clearTimeout(scaduto); throw err; });
     }
 
-    // EMAIL (FormSubmit). Solo un extra: quando funziona l'avviso arriva subito.
-    // Se fallisce non e' grave, perche' il dato e' gia' nell'archivio.
-    function avvisoEmail(d, fase){
-      var confermato = (fase === 'confermato');
-      return fetch('https://formsubmit.co/ajax/' + EMAIL_AVVISO, {
-        method: 'POST',
-        headers: { 'Content-Type':'application/json', 'Accept':'application/json' },
-        body: JSON.stringify({
-          _subject: (confermato ? 'PAGATO \u2014 ' : 'In corso \u2014 ') +
-                    'Buono ' + d.nomeCorso + ' \u2014 ' + d.nome,
-          _template: 'table',
-          _captcha: 'false',
-          Stato: confermato ? 'Il cliente ha confermato il pagamento'
-                            : 'Modulo compilato, pagamento non ancora confermato',
-          Codice: d.codice, Corso: d.nomeCorso, Nome: d.nome,
-          Telefono: d.telefono, Email: d.email,
-          Acquistato: d.acquisto + ' alle ' + d.ora, 'Valido fino al': d.scadenza,
-          Note: d.note || '\u2014', Pagamento: 'da verificare su SumUp'
-        })
-      }).then(function(r){ return r.json().catch(function(){ return null; }); })
-        .then(function(esito){
-          if (!esito || String(esito.success) !== 'true') throw new Error('email rifiutata');
-          return true;
-        });
-    }
-
-    // Prima l'archivio, poi l'email come extra. Il ripiego su WhatsApp compare
-    // solo se nemmeno l'archivio ha risposto.
+    // Un solo invio: l'archivio su Cloudflare. Da li' partono anche le email,
+    // quella al cliente con il suo buono e l'avviso a Marco.
     function avvisa(d, fase){
-      return archivia(d, fase).then(function(){
-        avvisoEmail(d, fase).catch(function(){});
-        return true;
-      });
+      return archivia(d, fase);
     }
 
     function ripiegoWhatsApp(d){
