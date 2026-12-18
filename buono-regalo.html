@@ -496,9 +496,8 @@
 
     // Invia i dati a Marco. 'fase' vale 'avvio' (modulo compilato, pagamento non
     // ancora fatto) oppure 'confermato' (la persona ha premuto "Ho pagato").
-    // ATTENZIONE: FormSubmit risponde HTTP 200 anche quando RIFIUTA l'invio, e in
-    // quel caso mette {"success":"false"} nel corpo. Per questo non basta r.ok:
-    // bisogna leggere il JSON, altrimenti un invio fallito sembra riuscito.
+    // Non basta controllare che la risposta sia HTTP 200: si legge il JSON e si
+    // accetta solo ok=true, altrimenti un invio fallito sembrerebbe riuscito.
     // ARCHIVIO (Cloudflare). E' questo che conta: salva la richiesta sul server
     // di Giotto. Finche' risponde ok, nessun cliente puo' andare perso, anche se
     // l'email non parte. L'elenco si consulta su /api/lista con la password.
@@ -520,7 +519,8 @@
       }).then(function(esito){
         clearTimeout(scaduto);
         if (!esito || esito.ok !== true) throw new Error(esito && esito.errore ? esito.errore : 'archivio');
-        if (esito.link) d.link = esito.link;   // indirizzo fisso del buono, da mostrare al cliente
+        if (esito.link) d.link = esito.link;            // indirizzo fisso del buono
+        if (esito.pagamento) d.pagamento = esito.pagamento;  // pagamento creato dal Worker
         return true;
       }, function(err){ clearTimeout(scaduto); throw err; });
     }
@@ -542,19 +542,33 @@
       e.preventDefault();
       if (!valida()) return;
       inCorso = raccogli();
-      // I dati partono qui, appena il modulo e' compilato: e' l'unico momento in
-      // cui siamo sicuri che la persona e' ancora sulla pagina. Se poi non torna
-      // a premere "Ho pagato", Marco ha comunque il contatto e controlla SumUp.
-      avvisa(inCorso, 'avvio').then(function(){ inCorso.avviato = true; })
-                              .catch(function(){ inCorso.avviato = false; });
-      window.open(VOUCHER[tipo].link, '_blank', 'noopener');
+      // La scheda va aperta subito, dentro il clic: se la aprissi dopo l'attesa
+      // della risposta il browser la bloccherebbe come finestra indesiderata.
+      var scheda = window.open('', '_blank');
       form.hidden = true; dopo.hidden = false;
       dopo.scrollIntoView({ behavior:'smooth', block:'center' });
+
+      function vaiAlPagamento(dove){
+        if (scheda && !scheda.closed) { try { scheda.location = dove; return; } catch(e){} }
+        window.open(dove, '_blank', 'noopener');
+      }
+
+      // I dati partono qui, appena il modulo e' compilato. Il Worker li salva,
+      // manda il buono per email e crea il pagamento su SumUp.
+      avvisa(inCorso, 'avvio').then(function(){
+        inCorso.avviato = true;
+        vaiAlPagamento(inCorso.pagamento || VOUCHER[tipo].link);
+      }).catch(function(){
+        // Se l'archivio non risponde si paga lo stesso, col link di sempre.
+        inCorso.avviato = false;
+        vaiAlPagamento(VOUCHER[tipo].link);
+      });
     });
 
     document.getElementById('vch-riapri').addEventListener('click', function(e){
       e.preventDefault();
-      if (tipo) window.open(VOUCHER[tipo].link, '_blank', 'noopener');
+      var dove = (inCorso && inCorso.pagamento) || (tipo && VOUCHER[tipo].link);
+      if (dove) window.open(dove, '_blank', 'noopener');
     });
     document.getElementById('vch-indietro').addEventListener('click', function(){
       dopo.hidden = true; form.hidden = false;
